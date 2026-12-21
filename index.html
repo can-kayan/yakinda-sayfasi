@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eloran · Çok yakında</title>
+<meta name="description" content="Eloran, işletmeler ve müşterileri için yeni nesil randevu platformu. Çok yakında.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#073B68">
+<meta property="og:title" content="Eloran · Çok yakında">
+<meta property="og:description" content="İşletmeler ve müşterileri için yeni nesil randevu platformu.">
+<meta property="og:url" content="https://eloran.app/">
+<meta property="og:image" content="https://eloran.app/logo.png">
+<link rel="canonical" href="https://eloran.app/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+  :root {
+    --navy: #073B68; --blue: #087DB5; --cyan: #08BCE5; --turq: #13C5DF;
+    --bg: #F5F9FC; --surface: #FFFFFF; --soft: #EAF8FC;
+    --text: #142D42; --muted: #64798A; --line: rgba(7, 59, 104, .10);
+    --glow: rgba(8, 188, 229, .22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #06192B; --surface: #0B243B; --soft: #0E2D49;
+      --text: #EAF4FA; --muted: #93A9BA; --line: rgba(234, 248, 252, .10);
+      --glow: rgba(8, 188, 229, .28);
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text); background: var(--bg);
+    line-height: 1.55; overflow-x: hidden;
+  }
+  /* arka plan */
+  .bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bg::before, .bg::after {
+    content: ""; position: absolute; border-radius: 50%; filter: blur(80px); opacity: .9;
+    animation: float 18s ease-in-out infinite alternate;
+  }
+  .bg::before { width: 46vmax; height: 46vmax; top: -18vmax; right: -12vmax; background: radial-gradient(circle, var(--glow), transparent 65%); }
+  .bg::after { width: 40vmax; height: 40vmax; bottom: -20vmax; left: -14vmax; background: radial-gradient(circle, rgba(8, 125, 181, .18), transparent 65%); animation-delay: -9s; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%);
+  }
+  @keyframes float { to { transform: translate3d(-4vmax, 3vmax, 0) scale(1.08); } }
+
+  .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 22px 0; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.45rem; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+  .brand img { width: 38px; height: 38px; }
+  .langs { display: inline-flex; padding: 4px; gap: 2px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+  .langs button {
+    font: inherit; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+    border: 0; background: transparent; color: var(--muted);
+    padding: 6px 11px; border-radius: 999px; cursor: pointer; min-width: 40px; min-height: 32px;
+  }
+  .langs button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  @media (prefers-color-scheme: dark) { .langs button[aria-pressed="true"] { background: var(--blue); } }
+
+  main { flex: 1; display: flex; align-items: center; padding: 32px 0 56px; }
+  .hero { display: grid; gap: 56px; align-items: center; grid-template-columns: 1.15fr .85fr; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px; font-size: .82rem; font-weight: 700;
+    color: var(--blue); background: var(--soft); border: 1px solid var(--line);
+  }
+  @media (prefers-color-scheme: dark) { .badge { color: var(--cyan); } }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0 var(--cyan); animation: pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 9px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  h1 { margin: 20px 0 18px; font-size: clamp(2.3rem, 5.6vw, 4rem); line-height: 1.05; letter-spacing: -.035em; font-weight: 800; }
+  h1 .grad { background: linear-gradient(100deg, var(--blue), var(--cyan) 60%, var(--turq)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: clamp(1.02rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 34rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; padding: 0; list-style: none; }
+  .chips li { font-size: .85rem; font-weight: 600; padding: 7px 13px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+
+  .visual { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 400px; width: 100%; justify-self: center; }
+  .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--line); }
+  .ring.r2 { inset: 14%; border-style: dashed; animation: spin 40s linear infinite; }
+  .ring.r3 { inset: 28%; background: radial-gradient(circle, var(--soft), transparent 70%); border: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .logo-card {
+    position: relative; width: 46%; aspect-ratio: 1; border-radius: 28%;
+    display: grid; place-items: center; background: var(--surface);
+    box-shadow: 0 30px 60px -20px rgba(7, 59, 104, .35), 0 0 0 1px var(--line);
+    animation: bob 6s ease-in-out infinite;
+  }
+  .logo-card img { width: 72%; height: auto; }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+  .pill {
+    position: absolute; display: flex; align-items: center; gap: 8px;
+    padding: 9px 14px; border-radius: 14px; font-size: .8rem; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--line);
+    box-shadow: 0 12px 30px -12px rgba(7, 59, 104, .3); white-space: nowrap;
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--turq); }
+  .p1 { top: 12%; left: -2%; } .p2 { bottom: 16%; right: -4%; } .p2 i { background: var(--blue); }
+
+  /* mini.eloran.app yönlendirme kartı */
+  .mini {
+    margin-top: 36px; display: flex; align-items: center; gap: 16px;
+    padding: 16px 18px; border-radius: 18px; max-width: 34rem;
+    color: inherit; text-decoration: none;
+    background: linear-gradient(var(--surface), var(--surface)) padding-box,
+                linear-gradient(120deg, var(--blue), var(--cyan), var(--turq)) border-box;
+    border: 1.5px solid transparent;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .mini:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -18px rgba(8, 125, 181, .55); }
+  .mini:focus-visible, .langs button:focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; }
+  .mini-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; }
+  .mini-ico svg { width: 22px; height: 22px; }
+  .mini-txt { flex: 1; min-width: 0; }
+  .mini-title { display: block; font-weight: 800; font-size: .98rem; }
+  .mini-title small { font-weight: 600; color: var(--blue); margin-inline-start: 6px; font-size: .78rem; }
+  @media (prefers-color-scheme: dark) { .mini-title small { color: var(--cyan); } }
+  .mini-desc { display: block; font-size: .85rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+  .mini-go { flex: none; color: var(--blue); transition: transform .2s ease; }
+  .mini:hover .mini-go { transform: translateX(3px); }
+  [dir="rtl"] .mini-go { transform: scaleX(-1); }
+  [dir="rtl"] .mini:hover .mini-go { transform: scaleX(-1) translateX(3px); }
+
+  footer { padding: 22px 0 28px; font-size: .82rem; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 20px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+    .hero > div:first-child { display: flex; flex-direction: column; align-items: center; }
+    .chips { justify-content: center; }
+    .visual { order: -1; max-width: 250px; }
+    .pill { display: none; }
+    .mini { text-align: start; }
+    main { padding-top: 8px; }
+    footer .wrap { justify-content: center; text-align: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="grid"></div></div>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Eloran">
+        <img src="/logo.png" alt="" width="38" height="38">
+        <span>eloran</span>
+      </a>
+      <div class="langs" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false">ع</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <span class="badge"><span class="dot"></span><span data-i18n="badge">Çok yakında</span></span>
+        <h1><span data-i18n="h1a">Randevunun</span> <span class="grad" data-i18n="h1b">yeni adresi.</span></h1>
+        <p class="lead" data-i18n="lead">Eloran; işletmelerin randevu, personel, müşteri ve şube yönetimini tek yerde topluyor, müşterilere de yakınındaki işletmeyi bulup saniyeler içinde randevu almayı sağlıyor. Son hazırlıkları yapıyoruz.</p>
+        <ul class="chips">
+          <li data-i18n="c1">Kuaför &amp; berber</li>
+          <li data-i18n="c2">Güzellik &amp; bakım</li>
+          <li data-i18n="c3">Klinik &amp; sağlık</li>
+          <li data-i18n="c4">Spor &amp; eğitim</li>
+        </ul>
+
+        <a class="mini" href="https://mini.eloran.app" rel="noopener">
+          <span class="mini-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/><path d="m9 11 2 2 4-4"/></svg>
+          </span>
+          <span class="mini-txt">
+            <span class="mini-title"><span data-i18n="mt">Tek başına mı çalışıyorsun?</span><small>mini.eloran.app</small></span>
+            <span class="mini-desc" data-i18n="md">Berber, kuaför ve güzellik uzmanları için randevu defteri. WhatsApp'tan tek dokunuşla hatırlat, kazancını gör. Üyelik yok, internet gerekmez, abonelik yok.</span>
+          </span>
+          <svg class="mini-go" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <div class="visual" aria-hidden="true">
+        <div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div>
+        <div class="logo-card"><img src="/logo.png" alt="" width="192" height="192"></div>
+        <span class="pill p1"><i></i><span data-i18n="p1">Online randevu</span></span>
+        <span class="pill p2"><i></i><span data-i18n="p2">Akıllı hatırlatma</span></span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Eloran</span>
+      <span data-i18n="foot">Bu site çerez kullanmaz ve hiçbir veri toplamaz.</span>
+    </div>
+  </footer>
+
+<script>
+(function () {
+  var dict = {
+    en: {
+      title: "Eloran · Coming soon",
+      badge: "Coming soon", h1a: "The new home", h1b: "of appointments.",
+      lead: "Eloran brings appointments, staff, customers and branches together in one place for businesses, and lets customers find a business nearby and book in seconds. We are putting on the final touches.",
+      c1: "Hair & barber", c2: "Beauty & care", c3: "Clinic & health", c4: "Sports & education",
+      mt: "Working on your own?",
+      md: "An appointment book for independent barbers, hairdressers and beauty experts. Remind clients on WhatsApp with one tap and see your earnings. No sign-up, no internet needed, no subscription.",
+      p1: "Online booking", p2: "Smart reminders",
+      foot: "This site uses no cookies and collects no data."
+    },
+    ar: {
+      title: "Eloran · قريبًا",
+      badge: "قريبًا", h1a: "العنوان الجديد", h1b: "للمواعيد.",
+      lead: "يجمع Eloran إدارة المواعيد والموظفين والعملاء والفروع في مكان واحد للأعمال، ويتيح للعملاء العثور على نشاط قريب والحجز في ثوانٍ. نحن في اللمسات الأخيرة.",
+      c1: "حلاقة وتصفيف", c2: "تجميل وعناية", c3: "عيادات وصحة", c4: "رياضة وتعليم",
+      mt: "هل تعمل بمفردك؟",
+      md: "دفتر مواعيد للحلاقين ومصففي الشعر وخبراء التجميل المستقلين. ذكّر عملاءك عبر واتساب بلمسة واحدة وتابع أرباحك. بلا تسجيل، بلا إنترنت، بلا اشتراك.",
+      p1: "حجز عبر الإنترنت", p2: "تذكيرات ذكية",
+      foot: "هذا الموقع لا يستخدم ملفات تعريف الارتباط ولا يجمع أي بيانات."
+    }
+  };
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var tr = { title: document.title };
+  nodes.forEach(function (n) { tr[n.getAttribute("data-i18n")] = n.textContent; });
+  dict.tr = tr;
+  var buttons = document.querySelectorAll(".langs button");
+
+  function apply(lang) {
+    var t = dict[lang] || tr;
+    nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
+    document.title = t.title;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  }
+  buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); }); });
+
+  var nav = (navigator.language || "tr").slice(0, 2).toLowerCase();
+  if (nav !== "tr") apply(dict[nav] ? nav : "en");
+})();
+</script>
+</body>
+</html>
