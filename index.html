@@ -129,8 +129,6 @@
   .mini-desc { display: block; font-size: .85rem; color: var(--muted); line-height: 1.45; margin-top: 2px; }
   .mini-go { flex: none; color: var(--blue); transition: transform .2s ease; }
   .mini:hover .mini-go { transform: translateX(3px); }
-  [dir="rtl"] .mini-go { transform: scaleX(-1); }
-  [dir="rtl"] .mini:hover .mini-go { transform: scaleX(-1) translateX(3px); }
 
   footer { padding: 22px 0 28px; font-size: .82rem; color: var(--muted); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 20px; }
@@ -165,7 +163,6 @@
       <div class="langs" role="group" aria-label="Dil / Language">
         <button type="button" data-lang="tr" aria-pressed="true">TR</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="ar" aria-pressed="false">ع</button>
       </div>
     </div>
   </header>
@@ -224,16 +221,6 @@
       md: "An appointment book for independent barbers, hairdressers and beauty experts. Remind clients on WhatsApp with one tap and see your earnings. No sign-up, no internet needed, no subscription.",
       p1: "Online booking", p2: "Smart reminders",
       foot: "This site uses no cookies and collects no data."
-    },
-    ar: {
-      title: "Eloran · قريبًا",
-      badge: "قريبًا", h1a: "العنوان الجديد", h1b: "للمواعيد.",
-      lead: "يجمع Eloran إدارة المواعيد والموظفين والعملاء والفروع في مكان واحد للأعمال، ويتيح للعملاء العثور على نشاط قريب والحجز في ثوانٍ. نحن في اللمسات الأخيرة.",
-      c1: "حلاقة وتصفيف", c2: "تجميل وعناية", c3: "عيادات وصحة", c4: "رياضة وتعليم",
-      mt: "هل تعمل بمفردك؟",
-      md: "دفتر مواعيد للحلاقين ومصففي الشعر وخبراء التجميل المستقلين. ذكّر عملاءك عبر واتساب بلمسة واحدة وتابع أرباحك. بلا تسجيل، بلا إنترنت، بلا اشتراك.",
-      p1: "حجز عبر الإنترنت", p2: "تذكيرات ذكية",
-      foot: "هذا الموقع لا يستخدم ملفات تعريف الارتباط ولا يجمع أي بيانات."
     }
   };
   var nodes = document.querySelectorAll("[data-i18n]");
@@ -247,7 +234,6 @@
     nodes.forEach(function (n) { var k = n.getAttribute("data-i18n"); if (t[k]) n.textContent = t[k]; });
     document.title = t.title;
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
   }
   buttons.forEach(function (b) { b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); }); });

@@ -1,6 +1,6 @@
 # eloran.app · Yakında sayfası
 
-Çerezsiz, tek dosyalık statik sayfa (harici istek yok: font, analitik, CDN kullanılmaz). TR/EN/AR, açık/koyu tema sistem ayarından.
+Çerezsiz, tek dosyalık statik sayfa (harici istek yok: font, analitik, CDN kullanılmaz). TR/EN, açık/koyu tema sistem ayarından.
 
 ## GitHub Pages'e yayınlama
 1. GitHub'da yeni bir repo aç (ör. `eloran-site`), bu klasördeki tüm dosyaları köke yükle (`.nojekyll` ve `CNAME` dahil).
